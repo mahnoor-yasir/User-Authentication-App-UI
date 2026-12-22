@@ -89,3 +89,38 @@ The timers and attempt counts demonstrate UI behavior and can be bypassed by res
 ## Verification
 
 Run `npm test` for the logic tests and `npx expo export --platform all` to compile the Android, iOS and web bundles. The browser walkthrough was checked at 320 × 568, 390 × 844 and 768 × 1024. Native device testing remains open, especially for soft keyboards, VoiceOver, TalkBack and large text.
+
+---
+
+## Original Authentication UI Implementation
+
+**Developed by:** Misbah Ahmad  
+**Student ID:** F2023266786
+
+### Individual Contribution
+
+- User interface design for all authentication screens
+- Reusable UI components
+- Form validation
+- Screen navigation
+- Authentication flow interface
+- Consistent styling and theme
+
+### Application Screenshots
+
+| Splash Screen | Login Screen | Signup Screen |
+|:---:|:---:|:---:|
+| ![Splash](Misbah-UI-Components/screenshots/01-%20splash.png) | ![Login](Misbah-UI-Components/screenshots/02-%20login.png) | ![Signup](Misbah-UI-Components/screenshots/03-signup.png) |
+
+| Forgot Password | OTP Verification | Reset Password |
+|:---:|:---:|:---:|
+| ![Forgot](Misbah-UI-Components/screenshots/04-%20forgot.png) | ![OTP](Misbah-UI-Components/screenshots/05-%20otp.png) | ![Reset](Misbah-UI-Components/screenshots/06-%20reset.png) |
+
+### Home Screen
+
+<img src="Misbah-UI-Components/screenshots/07-%20home.png" width="260" alt="Home Screen">
+
+### Source Code
+
+[View Original Implementation](Misbah-UI-Components/)
+
