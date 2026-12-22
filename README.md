@@ -1,231 +1,66 @@
-<div align="center">
+# Cove · User Authentication App UI
 
-# 🔐 User Authentication App UI
+React Native mobile app project · Instructor Muhammad Hassan · 50 marks
 
-### 📱 A Modern, Responsive & Reusable Authentication UI built with React Native
+Cove is an offline classroom demo built with Expo SDK 54. The animated logo opens onto a sign-in screen with a custom SVG coastline. Each form uses the same labeled inputs, password controls, action buttons and notification banners.
 
-![React Native](https://img.shields.io/badge/React%20Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![React Navigation](https://img.shields.io/badge/React%20Navigation-6B52AE?style=for-the-badge&logo=reactrouter&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)
+## Screenshots
 
-<br/>
+These screenshots come from the running React Native Web build in Chromium at a phone width of 390 pixels. Taller forms use extra height to show every control. The account and code are fictional.
 
-> 🎯 **Project Goal:** Design a modern, intuitive, and accessible user authentication interface focusing on usability, consistency, and reusability of components.
+| Animated splash | Sign in | Create account |
+| :---: | :---: | :---: |
+| ![Animated splash](docs/screenshots/splash.png) | ![Sign in](docs/screenshots/login.png) | ![Create account](docs/screenshots/signup.png) |
 
-<br/>
+| Forgot password | Verify code | Set new password |
+| :---: | :---: | :---: |
+| ![Forgot password](docs/screenshots/forgot.png) | ![Verify code](docs/screenshots/otp.png) | ![Set new password](docs/screenshots/reset.png) |
 
-[🚀 Features](#-features) • [📸 Screens](#-screens) • [🛠 Tech Stack](#-tech-stack) • [⚙️ Installation](#️-installation) • [📂 Structure](#-project-structure) • [🧪 Testing](#-testing)
+| Account created | Signed in | Signed out |
+| :---: | :---: | :---: |
+| ![Account created](docs/screenshots/created.png) | ![Signed in](docs/screenshots/home.png) | ![Signed out](docs/screenshots/logout.png) |
 
-</div>
+### Validation and recovery messages
 
----
+| Missing login details | Incorrect verification code | Password updated |
+| :---: | :---: | :---: |
+| ![Missing login details](docs/screenshots/validation.png) | ![Incorrect verification code](docs/screenshots/incorrect.png) | ![Password updated](docs/screenshots/updated.png) |
 
-## 📌 Project Overview
+## Run the app
 
-This project is a **React Native based User Authentication UI** that delivers a clean, modern, and user-friendly experience for onboarding users into a mobile application.
+Use Node.js 22 LTS and npm. From the project folder, run
 
-It includes a complete authentication flow starting from a branded **Splash Screen** to **Login**, **Signup**, **Forgot Password**, and **OTP Verification** — all built with **reusable components**, proper **form validation**, and clear **error/success feedback**.
-
-The UI is designed to be:
-- ✅ **Responsive** across different screen sizes
-- ✅ **Accessible** with clear labels and contrast
-- ✅ **Consistent** with a shared design system
-- ✅ **Modular** so components can be reused in any project
-
----
-
-## ✨ Features
-
-<table>
-<tr>
-<td width="50%">
-
-### 🎨 UI / UX
-- 🌈 Modern & clean design system
-- 📱 Fully responsive layout
-- 🔔 Error & success message design
-- 👁️ Password visibility toggle
-- ⚡ Smooth animations on Splash Screen
-- ♿ Accessibility-friendly elements
-
-</td>
-<td width="50%">
-
-### ⚙️ Functionality
-- 🚀 Splash Screen with branding
-- 🔑 Login Screen with validation
-- 📝 Signup Screen with confirm password
-- 🔒 Forgot Password flow
-- 🔢 OTP Verification screen
-- 🧩 Reusable Input & Button components
-
-</td>
-</tr>
-</table>
-
----
-
-## 📸 Screens
-
-<div align="center">
-
-| 🚀 Splash | 🔑 Login | 📝 Signup |
-|:---:|:---:|:---:|
-| Branding + Animation | Email & Password + Validation | Full Name, Email, Password |
-| ![](https://via.placeholder.com/200x400/20232A/FFFFFF?text=Splash+Screen) | ![](https://via.placeholder.com/200x400/61DAFB/000000?text=Login+Screen) | ![](https://via.placeholder.com/200x400/6B52AE/FFFFFF?text=Signup+Screen) |
-
-| 🔒 Forgot Password | 🔢 OTP Verification |
-|:---:|:---:|
-| Email recovery flow | 6-digit OTP input |
-| ![](https://via.placeholder.com/200x400/F7DF1E/000000?text=Forgot+Password) | ![](https://via.placeholder.com/200x400/3DDC84/000000?text=OTP+Screen) |
-
-</div>
-
-> 📝 **Note:** Replace the placeholder images above with actual screenshots from your app (e.g., `assets/screenshots/login.png`).
-
----
-
-## 🛠 Tech Stack
-
-<div align="center">
-
-| Category | Technology |
-|:---:|:---:|
-| ⚛️ Framework | **React Native CLI** |
-| 🧭 Navigation | **React Navigation** |
-| 🎣 State Management | **React Hooks / Context API** |
-| ✅ Validation | **Custom Validators / Formik** |
-| 🎨 Styling | **StyleSheet / Styled Components** |
-| 🧪 Testing | **Manual + Jest** |
-| 📦 Build | **Gradle (Android APK)** |
-
-</div>
-
----
-
-## ⚙️ Installation & Setup
-
-### 📋 Prerequisites
-
-- Node.js `>= 18`
-- npm or yarn
-- React Native CLI
-- Android Studio (for Android)
-- Xcode (for iOS — macOS only)
-
-### 🚀 Steps
-
-```bash
-# 1️⃣ Clone the repository
-git clone https://github.com/mahnoor-yasir/User-Authentication-App-UI.git
-
-# 2️⃣ Navigate into the project
-cd User-Authentication-App-UI
-
-# 3️⃣ Install dependencies
-npm install
-
-# 4️⃣ Install iOS pods (macOS only)
-cd ios && pod install && cd ..
-
-# 5️⃣ Run on Android
-npx react-native run-android
-
-# 6️⃣ Run on iOS
-npx react-native run-ios
+```sh
+npm ci
+npm start
 ```
 
----
+Open the QR code with a compatible Expo Go client for SDK 54, or press **a** for an Android emulator or **i** for an iOS simulator on macOS. Use **npm run web** for a browser preview.
 
-## 🧩 Reusable Components
+## Classroom walkthrough
 
-| Component | 📝 Description |
-|:---|:---|
-| `CustomInput` | Reusable text input with label, icon & validation error |
-| `PasswordInput` | Input with 👁️ show/hide password toggle |
-| `CustomButton` | Gradient/primary button with loading state |
-| `MessageBanner` | ✅ Success / ❌ Error inline feedback |
-| `OtpInput` | 6-digit OTP boxes with auto-focus |
+1. Submit the empty login form to see field errors. Select **Create account**.
+2. Enter a sample name, a fictional address such as alex@example.com and a throwaway password of at least 10 characters. Try a mismatched confirmation and the visibility buttons.
+3. Create the account, then select **Forgot password?** and **Get code**.
+4. Try 000000 to see the attempt warning. Enter the six digits shown in the demo banner. A code lasts two minutes and allows five attempts. Resending after 30 seconds replaces the previous code.
+5. Set a new password. Check that the old password fails and the new one works. Sign out to return to login.
 
-> 💡 All components accept props like `variant`, `size`, `disabled`, `error` for maximum flexibility.
+## Scope and privacy
 
----
+Use fictional data only. The simulator holds accounts and plain-text passwords in JavaScript memory until reload or process exit. Sign-out leaves the demo accounts available for another login. No account data is sent to a server or written to app storage. Codes are generated locally for display. Notifications are in-app messages. This app sends no email, SMS or push notifications.
 
-## 🧪 Testing & Validation
+The timers and attempt counts demonstrate UI behavior and can be bypassed by restarting the flow. For a live application, replace the simulator with a backend authentication provider that handles credential storage, verification, delivery, rate limiting and sessions. Remove the visible demo code.
 
-- ✅ **Form Validation** — Empty fields, invalid email, weak password, mismatch confirm password
-- ✅ **OTP Validation** — 6-digit numeric check, expiry timer, resend option
-- ✅ **Error Handling** — Clear error messages, no crashes on invalid input
-- ✅ **Responsive Testing** — Tested on multiple screen sizes (small / medium / large)
-- ✅ **Navigation Testing** — All routes verified
+## Project guide
 
-```bash
-# Run tests
-npm test
-```
+| File | Purpose |
+| --- | --- |
+| App.js | Animated splash with reduced-motion support, forms, keyboard handling, safe areas, signed-in view and Android back behavior |
+| components/Coast.js | Original SVG illustration and Cove logo |
+| components/Controls.js | Reusable fields, visibility controls, buttons and accessible message banners |
+| auth.js | Validation, in-memory accounts and single-use reset logic |
+| tests/auth.test.js | Seven automated logic tests with a simulated clock |
 
----
+## Verification
 
-## 📦 Build APK
-
-```bash
-cd android
-./gradlew assembleRelease
-```
-
-📁 APK output:
-```
-android/app/build/outputs/apk/release/app-release.apk
-```
-
----
-
-
-## 📋 Requirements Coverage
-
-| Requirement | Status |
-|:---|:---:|
-| 🚀 Splash screen with branding & animation | ✅ |
-| 🔑 Login screen | ✅ |
-| 📝 Signup screen | ✅ |
-| 🔒 Forgot Password screen | ✅ |
-| 🔢 OTP screen | ✅ |
-| ♻️ Reusable input field component | ✅ |
-| 🟦 Reusable button component | ✅ |
-| 👁️ Password visibility toggle | ✅ |
-| ✅ Validation UI | ✅ |
-| 💬 Error & success message design | ✅ |
-| 📱 Responsive layout | ✅ |
-
----
-
-## 🚀 Future Improvements
-
-- 🔥 Firebase Authentication integration
-- 🔐 Biometric login (Face ID / Fingerprint)
-- 🌙 Dark mode support
-- 🌍 Multi-language support (i18n)
-- 📊 Analytics & crash reporting
-- 🧪 Automated unit & UI tests (Jest + RNTL)
-- ⚡ Performance optimization & code splitting
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
-
-<div align="center">
-
-### ⭐ If you found this project helpful, please give it a star! ⭐
-
-
-</div>
-
-
-
-
-Agar aap chahein to main aap ke liye **`LICENSE` file**, **`.gitignore`** (React Native ke liye), ya **`package.json` ka sample** bhi bana sakta hoon. Bataiye! 🚀
+Run `npm test` for the logic tests and `npx expo export --platform all` to compile the Android, iOS and web bundles. The browser walkthrough was checked at 320 × 568, 390 × 844 and 768 × 1024. Native device testing remains open, especially for soft keyboards, VoiceOver, TalkBack and large text.
