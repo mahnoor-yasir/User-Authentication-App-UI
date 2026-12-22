@@ -24,7 +24,7 @@ For the Android demo, run `npm run prepare:android` from the repository root. In
 
 ---
 
-## Original Authentication UI Implementation
+## Authentication UI Implementation
 
 **Developed by:** Misbah Ahmad  
 **Student ID:** F2023266786
@@ -38,7 +38,7 @@ For the Android demo, run `npm run prepare:android` from the repository root. In
 - Authentication flow interface
 - Consistent styling and theme
 
-### Original UI screenshots
+### UI screenshots
 
 These images document the original design. Use the live demo above for the current verification flow.
 
