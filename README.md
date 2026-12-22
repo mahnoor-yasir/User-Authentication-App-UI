@@ -1,12 +1,12 @@
-# Cove · User Authentication App UI
+# AuthApp · User Authentication App UI
 
-## [▶ Live testing · Open Cove in your browser](https://htmlpreview.github.io/?https://github.com/mahnoor-yasir/User-Authentication-App-UI/blob/75513be3765941264b1a50e75e6c76e1b767cae9/docs/index.html)
+## About
 
-Scan the QR code or follow the link above. No download or GitHub account is required. Select **Create account** first and use fictional details. Reloading clears the demo accounts.
+**[▶ Try AuthApp in your browser](https://htmlpreview.github.io/?https://github.com/mahnoor-yasir/User-Authentication-App-UI/blob/main/docs/authapp.html)** · [Part 3](#part-3--notifications-error-handling-and-security) · [Project team](#project-team)
 
-[<img src="docs/try-cove.svg" width="190" alt="Scan to open the public Cove browser demo">](https://htmlpreview.github.io/?https://github.com/mahnoor-yasir/User-Authentication-App-UI/blob/75513be3765941264b1a50e75e6c76e1b767cae9/docs/index.html)
+Create a sample account to try login and password recovery. This React Native classroom demo runs in memory. Use fictional details only. Reloading clears the accounts.
 
-The live link uses GitHub HTML Preview to run a saved version of this repository’s web app.
+[<img src="docs/authapp-qr.svg" width="160" alt="Scan to try AuthApp on your phone">](https://htmlpreview.github.io/?https://github.com/mahnoor-yasir/User-Authentication-App-UI/blob/main/docs/authapp.html)
 
 **React Native mobile app project** · Instructor Muhammad Shahbaz Ali
 
@@ -20,76 +20,39 @@ The live link uses GitHub HTML Preview to run a saved version of this repository
 | Misbah Ahmad | F2023266786 |
 | Hafza Bibi | F2023266437 |
 
-Cove is an offline classroom demo built with Expo SDK 54. The animated logo opens onto a sign-in screen with a custom SVG coastline. Each form uses the same labeled inputs, password controls, action buttons and notification banners.
+## Part 3 · Notifications, error handling and security
 
-## Screenshots
+**Maliha Ehsan · F2023266730**
 
-These screenshots come from the running React Native Web build in Chromium at a phone width of 390 pixels. Taller forms use extra height to show every control. The account and code are fictional.
+I built [separate demo extensions](auth-feedback/) for the team’s AuthApp screens so users can see what happened, correct a mistake and recover their demo account. I focused on the following three areas.
 
-| Animated splash | Sign in | Create account |
-| :---: | :---: | :---: |
-| ![Animated splash](docs/screenshots/splash.png) | ![Sign in](docs/screenshots/login.png) | ![Create account](docs/screenshots/signup.png) |
-
-| Forgot password | Verify code | Set new password |
-| :---: | :---: | :---: |
-| ![Forgot password](docs/screenshots/forgot.png) | ![Verify code](docs/screenshots/otp.png) | ![Set new password](docs/screenshots/reset.png) |
-
-| Account created | Signed in | Signed out |
-| :---: | :---: | :---: |
-| ![Account created](docs/screenshots/created.png) | ![Signed in](docs/screenshots/home.png) | ![Signed out](docs/screenshots/logout.png) |
-
-### Validation and recovery messages
-
-| Missing login details | Incorrect verification code | Password updated |
-| :---: | :---: | :---: |
-| ![Missing login details](docs/screenshots/validation.png) | ![Incorrect verification code](docs/screenshots/incorrect.png) | ![Password updated](docs/screenshots/updated.png) |
-
-## Run the app
-
-Use Node.js 22 LTS and npm. From the project folder, run
-
-```sh
-npm ci
-npm start
-```
-
-Open the QR code with a compatible Expo Go client for SDK 54, or press **a** for an Android emulator or **i** for an iOS simulator on macOS. Use **npm run web** for a browser preview.
-
-### Android test build
-
-The [Android test APK workflow](https://github.com/mahnoor-yasir/User-Authentication-App-UI/actions/workflows/android.yml) builds a standalone ARM phone app. Download the **Cove-Android** artifact from a successful run while signed in to GitHub. Extract the ZIP before opening the APK. This test build includes its JavaScript bundle and uses Expo’s development signing key.
-
-### Publish the web version
-
-Run `npx expo export --platform web` followed by `node publish-web.cjs` and commit `docs/index.html`. For GitHub Pages, a maintainer can select **Settings → Pages → Deploy from a branch → main → /docs → Save**. The preview link and QR code above point to a fixed version. Update both when publishing a new demo.
-
-## Classroom walkthrough
-
-1. Submit the empty login form to see field errors. Select **Create account**.
-2. Enter a sample name, a fictional address such as alex@example.com and a throwaway password of at least 10 characters. Try a mismatched confirmation and the visibility buttons.
-3. Create the account, then select **Forgot password?** and **Get code**.
-4. Try 000000 to see the attempt warning. Enter the six digits shown in the demo banner. A code lasts two minutes and allows five attempts. Resending after 30 seconds replaces the previous code.
-5. Set a new password. Check that the old password fails and the new one works. Sign out to return to login.
-
-## Scope and privacy
-
-Use fictional data only. The simulator holds accounts and plain-text passwords in JavaScript memory until reload or process exit. Sign-out leaves the demo accounts available for another login. No account data is sent to a server or written to app storage. Codes are generated locally for display. Notifications are in-app messages. This app sends no email, SMS or push notifications.
-
-The timers and attempt counts demonstrate UI behavior and can be bypassed by restarting the flow. For a live application, replace the simulator with a backend authentication provider that handles credential storage, verification, delivery, rate limiting and sessions. Remove the visible demo code.
-
-## Project guide
-
-| File | Purpose |
+| Area | What I implemented |
 | --- | --- |
-| App.js | Animated splash with reduced-motion support, forms, keyboard handling, safe areas, signed-in view and Android back behavior |
-| components/Coast.js | Original SVG illustration and Cove logo |
-| components/Controls.js | Reusable fields, visibility controls, buttons and accessible message banners |
-| auth.js | Validation, in-memory accounts and single-use reset logic |
-| tests/auth.test.js | Seven automated logic tests with a simulated clock |
+| In-app notifications | I added distinct success and error banners with icons, text and accessibility labels. I connected feedback to signup, login, code replacement, password changes and logout. |
+| Error handling | I cleared stale errors as users edited fields, added reset confirmation and showed remaining attempts for incorrect codes. I kept failed login messages the same for unknown accounts and wrong passwords. |
+| Security in the demo | I replaced the fixed code with a six-digit code for each request. Each code lasts two minutes, allows five attempts and has a 30-second resend delay. Verification allows one reset for the same account within five minutes. |
 
-## Verification
+| Signup confirmation | Failed login | Code recovery |
+| :---: | :---: | :---: |
+| ![Success banner](docs/created.png) | ![Login feedback](docs/error.png) | ![Countdown and attempts](docs/recovery.png) |
 
-Run `npm test` for the logic tests and `npx expo export --platform all` to compile the Android, iOS and web bundles. The browser walkthrough was checked at 320 × 568, 390 × 844 and 768 × 1024. Native device testing remains open, especially for soft keyboards, VoiceOver, TalkBack and large text.
+### Try my contribution
+
+1. Select **New here? Create an account** and use a fictional email and a throwaway password with at least eight characters, a letter and a number.
+2. Try a wrong password. Correct the input and see the old message disappear.
+3. Select **Forgot password?** and enter the registered email. Try **000000** to see the remaining attempts.
+4. Wait 30 seconds, request a replacement and try the previous code. Verify with the newest code and enter matching new passwords.
+5. Confirm that the old password fails, the new password works and **Log out** returns to login.
+
+**Implementation** · [Notifications](auth-feedback/src/components.js) · [Recovery screens](auth-feedback/src/screens/Recovery.js) · [Demo service](auth-feedback/src/authService.js) · [Part 3 tests](auth-feedback/tests/feedback.test.mjs)
+
+**Demo boundaries** · Passwords and codes exist in plain text in memory. The code appears on screen for classroom testing. All checks run locally. There is no server, email, SMS or push delivery.
+
+### Run and test
+
+Use Node.js 22.11 or newer. Run `npm test` at the repository root for the six Part 3 tests. Run `npm ci` then `npm run build` to regenerate [the browser demo](docs/authapp.html). It uses the same screen components and service with a browser navigation adapter.
+
+For the Android demo, run `npm run prepare:android` from the repository root. In `dist/AuthApp`, run `npm ci` and `npm start`, then run `npm run android` in a second terminal from that folder.
 
 ---
 
@@ -107,7 +70,9 @@ Run `npm test` for the logic tests and `npx expo export --platform all` to compi
 - Authentication flow interface
 - Consistent styling and theme
 
-### Application Screenshots
+### Original UI screenshots
+
+These images document the original design. Use the live demo above for the current verification flow.
 
 | Splash Screen | Login Screen | Signup Screen |
 |:---:|:---:|:---:|
@@ -123,5 +88,5 @@ Run `npm test` for the logic tests and `npx expo export --platform all` to compi
 
 ### Source Code
 
-[View Original Implementation](Misbah-UI-Components/)
+[View original UI at its introduction](https://github.com/mahnoor-yasir/User-Authentication-App-UI/tree/91e231f0e95fa4c73833a658053f1824b24b9a5a/Misbah-UI-Components)
 

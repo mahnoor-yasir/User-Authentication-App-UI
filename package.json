@@ -1,23 +1,6 @@
 {
-  "name": "cove-auth",
-  "private": true,
-  "version": "1.0.0",
-  "main": "expo/AppEntry.js",
-  "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web",
-    "test": "node --test tests/*.test.js"
-  },
-  "dependencies": {
-    "expo": "~54.0.33",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "react-native": "0.81.5",
-    "react-native-web": "~0.21.0",
-    "react-native-safe-area-context": "~5.6.0",
-    "react-native-svg": "15.12.1",
-    "@expo/metro-runtime": "~6.1.2"
-  }
+  "name":"authapp-browser-demo",
+  "private":true,
+  "scripts":{"build":"node web/build.cjs","prepare:android":"node auth-feedback/prepare.cjs --native","test":"node --test auth-feedback/tests/*.test.mjs"},
+  "devDependencies":{"esbuild":"0.25.12","react":"19.1.0","react-dom":"19.1.0","react-native-web":"0.21.2","react-native-safe-area-context":"5.6.2"}
 }
