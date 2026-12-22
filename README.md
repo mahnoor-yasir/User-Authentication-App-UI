@@ -1,9 +1,13 @@
 # Cove · User Authentication App UI
 
-React Native mobile app project 
-
-                                                                                                                             
-                                                                                                                              · Instructor Muhammad Shahbaz Ali 
+React Native mobile app project                                                                                                                  
+                                                                                                                          
+           · Instructor Muhammad Shahbaz Ali 
+           Team:
+           Maliha Ehsan   F2023266730
+           Aneeqa Rao     F2023266940
+           Mahnoor Yasir  F2023266580
+           Misbah Ahmad   F2023266786
 
 Cove is an offline classroom demo built with Expo SDK 54. The animated logo opens onto a sign-in screen with a custom SVG coastline. Each form uses the same labeled inputs, password controls, action buttons and notification banners.
 
