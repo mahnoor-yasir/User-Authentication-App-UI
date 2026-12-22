@@ -6,6 +6,6 @@
     "userInterfaceStyle": "light",
     "backgroundColor": "#453B94",
     "splash": { "backgroundColor": "#453B94" },
-    "android": { "softwareKeyboardLayoutMode": "resize" }
+    "android": { "package": "com.coveclassroom.auth", "softwareKeyboardLayoutMode": "resize" }
   }
 }
