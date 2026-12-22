@@ -1,13 +1,16 @@
 # Cove · User Authentication App UI
 
-React Native mobile app project                                                                                                                  
-                                                                                                                          
-           · Instructor Muhammad Shahbaz Ali 
-           Team:
-           Maliha Ehsan   F2023266730
-           Aneeqa Rao     F2023266940
-           Mahnoor Yasir  F2023266580
-           Misbah Ahmad   F2023266786
+## [▶ Live testing · Open Cove in your browser](https://htmlpreview.github.io/?https://github.com/mahnoor-yasir/User-Authentication-App-UI/blob/75513be3765941264b1a50e75e6c76e1b767cae9/docs/index.html)
+
+Scan the QR code or follow the link above. No download or GitHub account is required. Select **Create account** first and use fictional details. Reloading clears the demo accounts.
+
+[<img src="docs/try-cove.svg" width="190" alt="Scan to open the public Cove browser demo">](https://htmlpreview.github.io/?https://github.com/mahnoor-yasir/User-Authentication-App-UI/blob/75513be3765941264b1a50e75e6c76e1b767cae9/docs/index.html)
+
+The live link uses GitHub HTML Preview to run a saved version of this repository’s web app.
+
+**React Native mobile app project** · Instructor Muhammad Shahbaz Ali
+
+**Team** · Maliha Ehsan, Aneeqa Rao, Mahnoor Yasir and Misbah Ahmad
 
 Cove is an offline classroom demo built with Expo SDK 54. The animated logo opens onto a sign-in screen with a custom SVG coastline. Each form uses the same labeled inputs, password controls, action buttons and notification banners.
 
@@ -43,6 +46,14 @@ npm start
 ```
 
 Open the QR code with a compatible Expo Go client for SDK 54, or press **a** for an Android emulator or **i** for an iOS simulator on macOS. Use **npm run web** for a browser preview.
+
+### Android test build
+
+The [Android test APK workflow](https://github.com/mahnoor-yasir/User-Authentication-App-UI/actions/workflows/android.yml) builds a standalone ARM phone app. Download the **Cove-Android** artifact from a successful run while signed in to GitHub. Extract the ZIP before opening the APK. This test build includes its JavaScript bundle and uses Expo’s development signing key.
+
+### Publish the web version
+
+Run `npx expo export --platform web` followed by `node publish-web.cjs` and commit `docs/index.html`. For GitHub Pages, a maintainer can select **Settings → Pages → Deploy from a branch → main → /docs → Save**. The preview link and QR code above point to a fixed version. Update both when publishing a new demo.
 
 ## Classroom walkthrough
 
