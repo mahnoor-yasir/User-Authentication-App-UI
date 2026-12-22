@@ -18,6 +18,7 @@ The live link uses GitHub HTML Preview to run a saved version of this repository
 | Aneeqa Rao | F2023266940 |
 | Mahnoor Yasir | F2023266580 |
 | Misbah Ahmad | F2023266786 |
+| Hafza Bibi | F2023266437 |
 
 Cove is an offline classroom demo built with Expo SDK 54. The animated logo opens onto a sign-in screen with a custom SVG coastline. Each form uses the same labeled inputs, password controls, action buttons and notification banners.
 
