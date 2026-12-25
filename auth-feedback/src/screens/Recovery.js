@@ -1,3 +1,4 @@
+import {firebaseEnabled, sendResetLink} from '../firebaseAuth';
 import React, {useEffect, useState} from 'react';
 import {Text, View, Pressable, StyleSheet} from 'react-native';
 import {Screen, Input, Button, Message} from '../components';
@@ -8,21 +9,31 @@ import {requestCode, checkCode, resetPassword, status, cancelReset} from '../aut
 export function Forgot({navigation}) {
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
-  const submit = () => {
+  const [busy, setBusy] = useState(false);
+  const submit = async () => {
+    if (busy) return;
     const invalid = emailError(email);
     if (invalid) return setError(invalid);
+    setBusy(true);
     try {
+      if (firebaseEnabled) {
+        await sendResetLink(email);
+        navigation.reset({index: 0, routes: [{name: 'Login', params: {success: 'If an account exists for this email, check your inbox for a reset link.'}}]});
+        return;
+      }
       requestCode(email);
       navigation.navigate('Otp', {email: email.trim()});
     } catch (e) {
       setError(e.message);
+    } finally {
+      setBusy(false);
     }
   };
   return (
-    <Screen title="Forgot password" subtitle="Enter the email you used for your demo account.">
+    <Screen title="Forgot password" subtitle={firebaseEnabled ? 'Enter your account email to request a reset link.' : 'Enter the email you used for your demo account.'}>
       <Input label="Email" keyboardType="email-address" value={email}
         onChangeText={v => {setEmail(v); setError('');}} error={error} />
-      <Button title="Get demo code" onPress={submit} />
+      <Button title={busy ? 'Please wait…' : (firebaseEnabled ? 'Send reset link' : 'Get demo code')} disabled={busy} onPress={submit} />
     </Screen>
   );
 }
