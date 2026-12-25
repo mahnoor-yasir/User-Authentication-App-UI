@@ -1,3 +1,4 @@
+import {firebaseEnabled, createAccount} from '../firebaseAuth';
 import React, {useState} from 'react';
 import {Text} from 'react-native';
 import {colors} from '../theme';
@@ -15,7 +16,9 @@ export default function Signup({navigation}) {
     setForm({...form, [field]: value});
   };
 
-  const submit = () => {
+  const [busy, setBusy] = useState(false);
+  const submit = async () => {
+    if (busy) return;
     const next = {
       name: form.name.trim() ? '' : 'Enter your name',
       email: emailError(form.email),
@@ -25,16 +28,20 @@ export default function Signup({navigation}) {
     setErrors(next);
     setMessage('');
     if (Object.values(next).some(Boolean)) return;
+    setBusy(true);
     try {
-      signup(form.name, form.email, form.password);
+      if (firebaseEnabled) await createAccount(form.name, form.email, form.password);
+      else signup(form.name, form.email, form.password);
       navigation.reset({index: 0, routes: [{name: 'Login', params: {success: 'Account created. Log in now.'}}]});
     } catch (e) {
       setMessage(e.message);
+    } finally {
+      setBusy(false);
     }
   };
 
   return (
-    <Screen title="Create account" subtitle="Use a sample email and a throwaway password.">
+    <Screen title="Create account" subtitle={firebaseEnabled ? 'Use an email you can access.' : 'Use a sample email and a throwaway password.'}>
       <Message text={message} />
       <Input label="Full name" autoCapitalize="words" value={form.name} onChangeText={set('name')} error={errors.name} />
       <Input label="Email" keyboardType="email-address" value={form.email} onChangeText={set('email')} error={errors.email} />
@@ -49,7 +56,7 @@ export default function Signup({navigation}) {
         </Text>
       ))}
       <Input label="Confirm password" secure value={form.confirm} onChangeText={set('confirm')} error={errors.confirm} />
-      <Button title="Create account" onPress={submit} />
+      <Button title={busy ? 'Please wait…' : 'Create account'} disabled={busy} onPress={submit} />
     </Screen>
   );
 }

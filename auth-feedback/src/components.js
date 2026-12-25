@@ -38,9 +38,9 @@ export function Input({label, error, secure, ...props}) {
   );
 }
 
-export function Button({title, onPress}) {
+export function Button({title, onPress, disabled = false}) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button"
+    <Pressable disabled={disabled} accessibilityState={{disabled}} onPress={onPress} accessibilityRole="button"
       style={({pressed}) => [s.button, pressed && {opacity: 0.7}]}>
       <Text style={s.buttonText}>{title}</Text>
     </Pressable>
